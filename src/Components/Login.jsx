@@ -1,0 +1,70 @@
+import { signInWithEmailAndPassword } from "firebase/auth";
+import React, { useState } from "react";
+import { auth } from "./firebase";
+import { toast } from "react-toastify";
+
+const Login = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      console.log("User logged in Successfully");
+      // window.location.href = "/profile";
+      window.location.href = "/Form";
+      toast.success("User logged in Successfully", {
+        position: "top-center",
+      });
+    } catch (error) {
+      console.log(error.message);
+
+      toast.error(error.message, {
+        position: "bottom-center",
+      });
+    }
+  };
+
+  return (
+    <>
+      <form onSubmit={handleSubmit} className="w-full max-w-md mx-auto bg-white shadow-2xl px-6 py-10 sm:px-12 sm:py-10 rounded-2xl transition-all duration-300">
+        <h3>Login</h3>
+
+        <div className="mb-3">
+          <label>Email address</label>
+          <input
+            type="email"
+            className="form-control"
+            placeholder="Enter email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+
+        <div className="mb-3">
+          <label>Password</label>
+          <input
+            type="password"
+            className="form-control"
+            placeholder="Enter password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+
+        <div className="d-grid  bg-red-600 rounded-lg shadow-md hover:bg-red-700 hover:shadow-lg transition-all">
+          <button type="submit" className="btn text-white">
+            Submit
+          </button>
+        </div>
+        <p className="forgot-password text-right">
+          New user <a href="/register">Register Here</a>
+        </p>
+        
+      </form>
+    </>
+  );
+};
+
+export default Login;

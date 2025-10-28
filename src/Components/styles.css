@@ -1,0 +1,100 @@
+/* App.css - Responsive Version */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f7f9fc;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  margin-top: 1900px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+h2 {
+  color: #555;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+/* Inputs, Selects, Textareas */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+button {
+  background-color: red;
+  color: #fff;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: red;
+}
+
+/* Questions styling */
+.question {
+  margin-bottom: 15px;
+}
+
+/* Grid layout for larger screens */
+.participant-details,
+.mcq-section,
+.short-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Media Queries for tablets and desktops */
+@media screen and (min-width: 300px) {
+  
+
+  .mcq-section .question,
+  .short-answer textarea {
+    grid-column: span 2;
+  }
+
+  .container {
+    padding: 40px 50px;
+    margin-top: 1650px;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .container {
+    padding: 40px 50px;
+    margin-top: 1600px;
+  }
+}
